@@ -22,3 +22,8 @@
 
 ## Siguiente paso Hermes
 Confirmar `applicationId` y repositorio GitHub Kalarm; completar migración de paquetes, icono adaptativo e ilustraciones originales, ampliar widgets/alarma activa por tema, crear tests de temas/acento y preparar release firmada con clave autorizada.
+
+## Build KUI y adjunto debug · 2026-12-09
+
+- `:app:assembleDebug` correcto con KUI 0.2.0; 1.167 tests JVM y lint OK (previos). APK 32,731,435 B, SHA-256 `7db97b5598c9e3a213533d9999e47334fd2326bce3960417f8f70fa4cf17a512`.
+- Adjunto `kalarm-kui.apk` + `.sha256` en `v0.1.0-preview`. Paquete `com.kalarm.app.debug` (`-debug`), no actualiza la release previa; es para pruebas manuales.
