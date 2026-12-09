@@ -4,16 +4,16 @@ import android.app.Activity
 import android.graphics.Color.parseColor
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.koalasa.kui.KuiMode
+import com.koalasa.kui.KuiStyle
+import com.koalasa.kui.KuiTheme
 import com.riyadm.wakenudge.domain.model.ThemeMode
 
 /**
@@ -37,20 +37,17 @@ fun WakeNudgeTheme(
     }
     val context = LocalContext.current
     val useDynamic = dynamicColor && themeMode in setOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.AMOLED) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    var scheme: ColorScheme = when {
-        useDynamic && dark -> dynamicDarkColorScheme(context)
-        useDynamic -> dynamicLightColorScheme(context)
-        themeMode == ThemeMode.MINIMALIST && dark -> MinimalistDark
-        themeMode == ThemeMode.MINIMALIST -> MinimalistLight
-        themeMode == ThemeMode.EGIRL && dark -> EgirlDark
-        themeMode == ThemeMode.EGIRL -> EgirlLight
-        themeMode == ThemeMode.KAWAII && dark -> KawaiiDark
-        themeMode == ThemeMode.KAWAII -> KawaiiLight
-        dark -> DarkColors
-        else -> LightColors
+    val style = when (themeMode) {
+        ThemeMode.EGIRL -> KuiStyle.EGIRL
+        ThemeMode.KAWAII -> KuiStyle.KAWAII
+        else -> KuiStyle.MINIMAL
     }
-    if (themeMode == ThemeMode.AMOLED) scheme = scheme.amoled()
-    runCatching { parseColor(accentHex.trim()).let { scheme = scheme.copy(primary = androidx.compose.ui.graphics.Color(it), inversePrimary = androidx.compose.ui.graphics.Color(it)) } }
+    val mode = when (themeMode) {
+        ThemeMode.LIGHT -> KuiMode.LIGHT
+        ThemeMode.DARK, ThemeMode.AMOLED, ThemeMode.EGIRL, ThemeMode.KAWAII -> KuiMode.DARK
+        else -> KuiMode.SYSTEM
+    }
+    val accent = runCatching { Color(parseColor(accentHex.trim())) }.getOrNull()
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -63,6 +60,16 @@ fun WakeNudgeTheme(
     }
 
     CompositionLocalProvider(LocalWakeHaptics provides rememberWakeHaptics(haptics)) {
-        MaterialTheme(colorScheme = scheme, typography = WakeTypography, shapes = WakeShapes, content = content)
+        KuiTheme(
+            style = style,
+            mode = mode,
+            content = content,
+            accent = accent,
+            dynamicColor = useDynamic,
+            context = context,
+            amoled = themeMode == ThemeMode.AMOLED,
+            typography = WakeTypography,
+            shapes = WakeShapes,
+        )
     }
 }

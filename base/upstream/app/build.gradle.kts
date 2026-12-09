@@ -213,6 +213,8 @@ android {
     sourceSets {
         // Room exports schemas here so migrations can be verified.
         getByName("androidTest").assets.directories.add("$projectDir/schemas")
+        // KUI sources are compiled by the app's own AGP/Kotlin/Compose toolchain.
+        getByName("main").kotlin.srcDir(rootProject.projectDir.resolve("third_party/kui/adapters/compose/src/main/kotlin"))
     }
 }
 

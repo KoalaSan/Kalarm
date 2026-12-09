@@ -1,0 +1,3 @@
+[submodule "base/upstream/third_party/kui"]
+	path = base/upstream/third_party/kui
+	url = https://github.com/KoalaSan/KUI.git
