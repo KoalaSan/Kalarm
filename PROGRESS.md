@@ -16,7 +16,8 @@
 - APK debug: `base/upstream/app/build/outputs/apk/debug/app-debug.apk`.
 - Pruebas manuales, emulador y ADB: no ejecutados por instrucción; quedan para el usuario.
 - Repositorio público creado y subido: `https://github.com/KoalaSan/Kalarm`.
-- APK/release de GitHub aún no publicada; esta acción sube el código y documentación, no crea una release firmada.
+- Release preliminar pública: `https://github.com/KoalaSan/Kalarm/releases/tag/v0.1.0-preview` con `app-debug.apk` y SHA-256 `7c791602d738090cb02c7751f5e5f9f8460ab17bc2fba15988bc35e2e75dcb99`.
+- Es una APK debug para pruebas del usuario, no una release estable firmada ni una publicación de Google Play.
 
 ## Siguiente paso Hermes
 Confirmar `applicationId` y repositorio GitHub Kalarm; completar migración de paquetes, icono adaptativo e ilustraciones originales, ampliar widgets/alarma activa por tema, crear tests de temas/acento y preparar release firmada con clave autorizada.
