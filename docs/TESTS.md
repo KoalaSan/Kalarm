@@ -1,0 +1,3 @@
+# Validación
+Automática: recurrencia, DST hueco/duplicado, zona, fechas excepcionales, snooze límite, identidad PendingIntent, colisiones, restauración, migración, misiones, fallback audio, timeout HA, permisos revocados. Ejecutar tareas Gradle reales de test/lint/assemble según módulos. Registrar resultados y SHA256 APK.
+Manual SOLO usuario: instalar/actualizar, alarma en pantalla bloqueada, Doze, reinicio antes/después desbloqueo, permiso exacto revocado, modo silencio/DND, audio Bluetooth, QR sin cámara, emergencia, widgets, HA offline, tres temas, datos conservados. Probar con alarma secundaria de respaldo. No usar emulador ni ADB por agente; no declarar validado hasta feedback.

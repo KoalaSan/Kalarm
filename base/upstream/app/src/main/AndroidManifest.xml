@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        WakeNudge works offline. INTERNET is used for one thing only: asking api.github.com whether a newer release
+        exists (the optional update check, which the user can switch off). No other network permission is allowed; the
+        build verifies that (verifyOfflineManifest* tasks, run by CI).
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Alarms: exact scheduling. USE_EXACT_ALARM is granted automatically to alarm-clock apps on Android 13+. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Exact-alarm apps qualify: unlike mediaPlayback it may start right after a restart, so a ring can come back. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <!-- Needed by the loudness-enhancer audio effect used by Extra Loud mode. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!--
+        "Display over other apps", asked for by the user in Alarm health and never on its own. It draws nothing over other
+        apps: it is what Android requires before a background service may start an activity, here the ring screen coming
+        back after the user left it while the alarm rings. Without it the alarm only alerts again.
+    -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Pulled in by WorkManager (via Glance widgets), which WakeNudge only uses without network constraints. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+
+    <!-- Optional, requested only when the matching feature is switched on. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+
+    <!--
+        Sleep tracking (feature: sleep tracking). Movement runs in a "health" foreground service; on Android 14+ that type
+        needs the physical-activity permission (ACTIVITY_RECOGNITION, declared above), asked for when tracking starts.
+        RECORD_AUDIO and the "microphone" type only while "Record snoring" is switched on, asked for then. Nothing leaves
+        the phone. See docs/ARCHITECTURE.md and docs/PERMISSIONS.md.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!--
+            "Open an app when I dismiss it": the apps on the home screen, to choose from and to open. Only launcher apps
+            are visible this way, not every installed package (no QUERY_ALL_PACKAGES).
+        -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!--
+        Backup policy (deliberate): no Google cloud backup and no
+        device-to-device transfer of app data. Alarms live in device-protected storage, a restored copy would not be
+        armed with AlarmManager until the app is opened, the onboarding flag would travel without the runtime
+        permissions, and the photo-mission fingerprint belongs to the old phone's camera. People move to a new phone
+        with the in-app backup file instead. allowBackup="false" is not honoured for device transfer by every OEM, so
+        the XML rules below exclude every domain for both cloud backup and device transfer.
+    -->
+    <application
+        android:name=".WakeNudgeApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:directBootAware="true"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WakeNudge.Splash"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SET_ALARM" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SHOW_ALARMS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SET_TIMER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SHOW_TIMERS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            The alarm screen: over the lock screen, wakes the display. Not resizeable, so on a phone it cannot share the
+            screen with another app whose pane could reach Settings while the alarm rings. Large screens may ignore this.
+        -->
+        <activity
+            android:name=".ui.ring.RingActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection"
+            android:directBootAware="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:resizeableActivity="false"
+            android:showOnLockScreen="true"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.WakeNudge"
+            android:turnScreenOn="true"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Safe mode: a plain ring screen for when the real one kept crashing. -->
+        <activity
+            android:name=".ui.ring.SafeRingActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection"
+            android:directBootAware="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.WakeNudge.Safe"
+            android:turnScreenOn="true" />
+
+        <activity
+            android:name=".ui.ring.WakeCheckActivity"
+            android:directBootAware="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.WakeNudge"
+            android:turnScreenOn="true" />
+
+        <service
+            android:name=".engine.RingService"
+            android:directBootAware="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback|systemExempted" />
+
+        <receiver
+            android:name=".engine.AlarmReceiver"
+            android:directBootAware="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".engine.ActionReceiver"
+            android:directBootAware="true"
+            android:exported="false" />
+
+        <!-- Device admin with an empty policy list, opt-in from the Protection screen. Exported because the system binds
+             it; only the system holds BIND_DEVICE_ADMIN. See docs/PERMISSIONS.md. -->
+        <receiver
+            android:name=".engine.protection.WakeNudgeAdminReceiver"
+            android:description="@string/protection_admin_description"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".engine.SystemEventsReceiver"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Long-pressing the Quick Settings tile ends up here; the app opens on its alarm list. -->
+        <activity-alias
+            android:name=".TilePreferencesAlias"
+            android:exported="true"
+            android:label="@string/tile_preferences_label"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+        </activity-alias>
+
+        <!--
+            Home-screen widgets. Not Direct Boot aware on purpose: no launcher shows widgets before the first unlock,
+            and Glance keeps its bookkeeping in credential-encrypted storage.
+        -->
+        <receiver
+            android:name=".widget.NextAlarmWidgetReceiver"
+            android:directBootAware="false"
+            android:exported="true"
+            android:label="@string/widget_next_alarm_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_alarm_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.ClockWidgetReceiver"
+            android:directBootAware="false"
+            android:exported="true"
+            android:label="@string/widget_clock_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.AlarmListWidgetReceiver"
+            android:directBootAware="false"
+            android:exported="true"
+            android:label="@string/widget_alarm_list_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_alarm_list_info" />
+        </receiver>
+
+        <!--
+            Date rollover and language changes make a widget stale without any alarm changing; both ask for one redraw.
+            The widgets themselves declare no periodic update, so nothing else wakes the app for them.
+        -->
+        <receiver
+            android:name=".widget.SurfaceEventsReceiver"
+            android:directBootAware="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Sleep tracking (feature: sleep tracking). Its data is in credential-encrypted storage, so none of these runs
+            before the first unlock. The service is started only from the user's tap; the receiver only by its own alarm
+            that deletes expired snore clips; the provider shares one clip the user chose, from a cache folder.
+        -->
+        <service
+            android:name=".engine.sleeptrack.SleepTrackService"
+            android:directBootAware="false"
+            android:exported="false"
+            android:foregroundServiceType="health|microphone" />
+
+        <receiver
+            android:name=".engine.sleeptrack.SleepCleanupReceiver"
+            android:directBootAware="false"
+            android:exported="false" />
+
+        <provider
+            android:name=".engine.sleeptrack.SleepClipProvider"
+            android:authorities="${applicationId}.sleepclips"
+            android:directBootAware="false"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- Quick Settings tile: vacation-mode switch showing the next alarm. Only reads device-protected storage. -->
+        <service
+            android:name=".tile.NextAlarmTileService"
+            android:directBootAware="true"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_alarm"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+        <!-- Sleep sounds: independent media playback, never the alarm stream. -->
+        <service android:name=".engine.sounds.SleepSoundsService"
+            android:exported="false" android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Habits: gentle notifications only, isolated from the alarm trigger and ring receivers. -->
+        <activity
+            android:name=".ui.habits.HabitNotificationActivity"
+            android:directBootAware="false"
+            android:exported="false"
+            android:theme="@style/Theme.WakeNudge" />
+
+        <receiver
+            android:name=".engine.habits.HabitReminderReceiver"
+            android:directBootAware="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".engine.habits.HabitSystemEventsReceiver"
+            android:directBootAware="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

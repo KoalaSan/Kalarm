@@ -1,0 +1,25 @@
+# Skills bajo demanda
+- ka-baseline: Fija commit y ejecuta build upstream; registra errores sin reescribir.
+- ka-license: Audita LICENSE y recursos; conserva licencia, NOTICE y atribuciones.
+- ka-scheduler: AlarmManager exacto, identidad estable, cancelación y reconciliación idempotentes.
+- ka-recurrence: Calcula siguiente ocurrencia con zona, DST, excepciones y turnos.
+- ka-boot: Evalúa direct boot y BOOT_COMPLETED; restaura alarmas sin duplicados.
+- ka-permissions: Comprueba exact alarm, notificaciones y full-screen; explica fallback.
+- ka-audio: Audio local, fallback, audio focus, volumen progresivo y vibración.
+- ka-missions: Matemáticas, texto, memoria, QR y movimiento; alternativa accesible y salida emergencia.
+- ka-snooze: Persistir límites y ocurrencias; no duplicar alarmas.
+- ka-widgets: Widgets ligeros, próxima alarma y accesos; actualizar al cambiar datos.
+- ka-kui: Tres temas completos, colores independientes, contraste y TalkBack.
+- ka-ha: HTTPS, Keystore, allowlist, timeout; nunca bloquear alarma por red.
+- ka-backup: Versionar formato, validar importación, migrar sin perder datos.
+- ka-privacy: Sin rastreo; permisos mínimos y secretos fuera de logs.
+- ka-testing: Unit tests, lint y build; usuario prueba APK, no ADB ni emulador.
+- ka-release: Firma estable, versionCode, SHA256, avisos legales y release autorizado.
+- ka-play: Revisar políticas actuales; no publicar.
+- ka-handoff: Registrar progreso, commit, comandos y siguiente paso.
+- ka-token-budget: Buscar archivos específicos; cargar skills bajo demanda y evitar repetir.
+- ka-accessibility: TalkBack, 48dp, escalado, alternativa a misiones físicas.
+- ka-diagnostics: Mostrar estado permisos y última programación sin datos sensibles.
+- ka-timers: Persistir duración y usar reloj monotónico para intervalos.
+- ka-sleep: Registro manual opcional, sin afirmaciones clínicas.
+- ka-security: Validar intents, exportación mínima, secretos en Keystore.

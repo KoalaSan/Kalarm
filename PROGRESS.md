@@ -1,0 +1,21 @@
+# Estado
+
+## Fase 0 — completada
+- WakeNudge fijado en `9205902de2c28d948995ec753a99eff08b02ef99`; última etiqueta estable visible: `v1.0.140`.
+- Confirmados `LICENSE` Apache-2.0 y `NOTICE`; se conservan atribuciones y dependencias declaradas.
+- Baseline `./gradlew test lint assembleDebug` correcto con JDK 17 y SDK Android local.
+
+## Fase 1 — Kalarm parcial
+- Proyecto raíz renombrado a Kalarm, nombre visible Kalarm y `applicationId` provisional `com.kalarm.app`.
+- Añadidos temas persistentes Minimalista, E-girl y Kawaii con variantes claro/oscuro.
+- Añadido acento independiente HEX persistente, aplicado a la UI principal y pantallas de alarma.
+- Se conserva el motor WakeNudge y la navegación/funciones existentes; migración completa de paquetes Kotlin, iconografía y arte propios quedan pendientes.
+
+## Validación
+- `./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon --stacktrace`: OK; 1.167 tests, lint OK.
+- APK debug: `base/upstream/app/build/outputs/apk/debug/app-debug.apk`.
+- Pruebas manuales, emulador y ADB: no ejecutados por instrucción; quedan para el usuario.
+- Release GitHub: no publicada; el remoto disponible es upstream y no hay autorización/credenciales Kalarm.
+
+## Siguiente paso Hermes
+Confirmar `applicationId` y repositorio GitHub Kalarm; completar migración de paquetes, icono adaptativo e ilustraciones originales, ampliar widgets/alarma activa por tema, crear tests de temas/acento y preparar release firmada con clave autorizada.
