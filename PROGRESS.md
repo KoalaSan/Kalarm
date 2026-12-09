@@ -15,7 +15,8 @@
 - `./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon --stacktrace`: OK; 1.167 tests, lint OK.
 - APK debug: `base/upstream/app/build/outputs/apk/debug/app-debug.apk`.
 - Pruebas manuales, emulador y ADB: no ejecutados por instrucción; quedan para el usuario.
-- Release GitHub: no publicada; el remoto disponible es upstream y no hay autorización/credenciales Kalarm.
+- Repositorio público creado y subido: `https://github.com/KoalaSan/Kalarm`.
+- APK/release de GitHub aún no publicada; esta acción sube el código y documentación, no crea una release firmada.
 
 ## Siguiente paso Hermes
 Confirmar `applicationId` y repositorio GitHub Kalarm; completar migración de paquetes, icono adaptativo e ilustraciones originales, ampliar widgets/alarma activa por tema, crear tests de temas/acento y preparar release firmada con clave autorizada.
