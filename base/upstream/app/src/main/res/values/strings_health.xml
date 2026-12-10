@@ -47,31 +47,31 @@
     <string name="health_detail_armed_bookkeeping">Android has every alarm, but the app\'s own record lists %1$d of %2$d. This corrects itself the next time alarms are rescheduled.</string>
     <string name="health_detail_system_none">No alarm is due, so there is nothing for Android to know about.</string>
     <string name="health_detail_system_ok">Android\'s next alarm clock matches yours: %1$s.</string>
-    <string name="health_detail_system_earlier">Android\'s next alarm is earlier (%1$s) than WakeNudge\'s (%2$s). It comes from another alarm app or a test alarm, which is fine.</string>
+    <string name="health_detail_system_earlier">Android\'s next alarm is earlier (%1$s) than Kalarm\'s (%2$s). It comes from another alarm app or a test alarm, which is fine.</string>
     <string name="health_detail_system_missing">Your next alarm (%1$s) is not registered as an alarm clock with Android: the system does not know about it, so the phone may not wake up for it. Open the app to register it again, or re-save the alarm.</string>
-    <string name="health_detail_system_mismatch">WakeNudge expects its next alarm at %1$s, but Android has %2$s. The system does not know about your next alarm, so the phone may not wake up for it. Open the app to register it again, or re-save the alarm.</string>
+    <string name="health_detail_system_mismatch">Kalarm expects its next alarm at %1$s, but Android has %2$s. The system does not know about your next alarm, so the phone may not wake up for it. Open the app to register it again, or re-save the alarm.</string>
 
     <!-- Notifications and permissions -->
     <string name="health_detail_notif_permission">Notification permission is denied. Alarms still sound, but the full-screen alarm screen and the notification with Snooze and Dismiss cannot appear.</string>
-    <string name="health_detail_notif_disabled">Notifications for WakeNudge are switched off in Android settings. Alarms still sound, but the full-screen alarm screen and the notification with Snooze and Dismiss cannot appear.</string>
+    <string name="health_detail_notif_disabled">Notifications for Kalarm are switched off in Android settings. Alarms still sound, but the full-screen alarm screen and the notification with Snooze and Dismiss cannot appear.</string>
     <string name="health_detail_channel_missing">The alarm notification channel does not exist yet. Open the app once so it can be created.</string>
     <string name="health_detail_channel_blocked">The alarm notification channel is blocked, so the alarm screen cannot be shown. Allow it and set its importance to Urgent.</string>
-    <string name="health_detail_channel_lowered">The alarm notification channel was set below Urgent. Android may then show a quiet notification instead of the full-screen alarm screen. The sound itself is played by WakeNudge, so this does not mute alarms.</string>
-    <string name="health_detail_fallback_channel_blocked">The \"Alarm sound backup\" notifications are switched off. They are the alarm\'s last resort when Android will not let WakeNudge start its alarm service; switch them back on.</string>
+    <string name="health_detail_channel_lowered">The alarm notification channel was set below Urgent. Android may then show a quiet notification instead of the full-screen alarm screen. The sound itself is played by Kalarm, so this does not mute alarms.</string>
+    <string name="health_detail_fallback_channel_blocked">The \"Alarm sound backup\" notifications are switched off. They are the alarm\'s last resort when Android will not let Kalarm start its alarm service; switch them back on.</string>
     <string name="health_detail_channel_ok">Set to Urgent, so the alarm screen can open over the lock screen.</string>
     <string name="health_detail_full_screen_auto">Granted automatically on this version of Android.</string>
     <string name="health_detail_full_screen_off">Android 14 and later lets you revoke full-screen alerts. Without them the alarm screen does not open over the lock screen. The sound and the notification still appear.</string>
-    <string name="health_detail_exact_off_alarms">On this version of Android the alarms themselves need \"Alarms &amp; reminders\". It is switched off, so WakeNudge can only ask for an approximate wake-up, which Android may deliver up to an hour late. Allow it for WakeNudge.</string>
+    <string name="health_detail_exact_off_alarms">On this version of Android the alarms themselves need \"Alarms &amp; reminders\". It is switched off, so Kalarm can only ask for an approximate wake-up, which Android may deliver up to an hour late. Allow it for Kalarm.</string>
     <string name="health_detail_exact_off">Exact scheduling is not allowed. Alarms use Android\'s alarm-clock channel and are not affected, but timers, the sunrise glow and \"alarm in 30 minutes\" reminders can arrive late.</string>
 
     <!-- Power management -->
-    <string name="health_detail_battery_exempt">WakeNudge is exempt from battery optimization.</string>
-    <string name="health_detail_battery_optimized">Android may delay WakeNudge\'s background work to save battery. Alarm-clock alarms are exempt from Doze, so this rarely matters on its own, but an exemption helps timers, reminders and follow-ups.</string>
-    <string name="health_detail_battery_oem">Your phone\'s maker is known for stopping background apps. Exempt WakeNudge from battery optimization and check the manufacturer-specific advice below.</string>
-    <string name="health_detail_standby_ok">Android treats WakeNudge as an app in regular use.</string>
-    <string name="health_detail_standby_rare">Android considers WakeNudge rarely used (the \"Rare\" bucket) and limits its background work. Alarm-clock alarms are exempt, but timers and reminders can be delayed. Opening the app or exempting it from battery optimization moves it up.</string>
-    <string name="health_detail_standby_restricted">Android has put WakeNudge in its most restricted standby bucket, which sharply limits background work. Alarm-clock alarms are exempt, but timers and reminders can be delayed. Opening the app or exempting it from battery optimization moves it up.</string>
-    <string name="health_detail_background_restricted">Background activity is restricted for WakeNudge. Android may stop an alarm from starting its sound service. Under Battery in the app settings, choose Unrestricted (or at least Optimized).</string>
+    <string name="health_detail_battery_exempt">Kalarm is exempt from battery optimization.</string>
+    <string name="health_detail_battery_optimized">Android may delay Kalarm\'s background work to save battery. Alarm-clock alarms are exempt from Doze, so this rarely matters on its own, but an exemption helps timers, reminders and follow-ups.</string>
+    <string name="health_detail_battery_oem">Your phone\'s maker is known for stopping background apps. Exempt Kalarm from battery optimization and check the manufacturer-specific advice below.</string>
+    <string name="health_detail_standby_ok">Android treats Kalarm as an app in regular use.</string>
+    <string name="health_detail_standby_rare">Android considers Kalarm rarely used (the \"Rare\" bucket) and limits its background work. Alarm-clock alarms are exempt, but timers and reminders can be delayed. Opening the app or exempting it from battery optimization moves it up.</string>
+    <string name="health_detail_standby_restricted">Android has put Kalarm in its most restricted standby bucket, which sharply limits background work. Alarm-clock alarms are exempt, but timers and reminders can be delayed. Opening the app or exempting it from battery optimization moves it up.</string>
+    <string name="health_detail_background_restricted">Background activity is restricted for Kalarm. Android may stop an alarm from starting its sound service. Under Battery in the app settings, choose Unrestricted (or at least Optimized).</string>
     <string name="health_detail_background_ok">Not restricted.</string>
 
     <!-- Sound -->
@@ -84,8 +84,8 @@
     <string name="health_detail_dnd_unknown">Android did not report the Do Not Disturb state.</string>
     <string name="health_detail_volume_fixed">This device has a fixed volume; the system decides how loud alarms are.</string>
     <string name="health_detail_volume_ok">The alarm volume is at %1$d%%.</string>
-    <string name="health_detail_volume_low">The alarm volume is only %1$d%%. WakeNudge raises it when an alarm rings, and alarms with their own volume level are unaffected, but alarms set to \"system volume\" would be quiet. Raise it to be safe.</string>
-    <string name="health_detail_volume_muted">The alarm volume is at zero. WakeNudge raises it itself when an alarm rings, but if Android refuses the change the alarm would be silent. Raise the alarm volume to be safe.</string>
+    <string name="health_detail_volume_low">The alarm volume is only %1$d%%. Kalarm raises it when an alarm rings, and alarms with their own volume level are unaffected, but alarms set to \"system volume\" would be quiet. Raise it to be safe.</string>
+    <string name="health_detail_volume_muted">The alarm volume is at zero. Kalarm raises it itself when an alarm rings, but if Android refuses the change the alarm would be silent. Raise the alarm volume to be safe.</string>
     <string name="health_detail_ringer_normal">The ringer is on.</string>
     <string name="health_detail_ringer_silent">The phone is on silent or vibrate. Alarms still ring: their volume is separate from the ringer.</string>
     <string name="health_detail_audio_none">No headphones or Bluetooth audio are connected. Alarms play from the phone speaker.</string>
@@ -107,10 +107,10 @@
     <string name="health_detail_ring_last">The last alarm rang on %1$s (%2$s).</string>
     <string name="health_detail_watchdog_pending">The watchdog re-registers all alarms about every six hours as a safety net. It has not had its first turn yet.</string>
     <string name="health_detail_watchdog_ok">The watchdog last ran %1$s. It re-registers all alarms about every six hours as a safety net.</string>
-    <string name="health_detail_watchdog_stale">The watchdog last ran %1$s, but it should run about every six hours. Android or the phone maker may be stopping WakeNudge\'s background work.</string>
-    <string name="health_detail_watchdog_stale_never">The watchdog has never run although alarms were registered long ago. Android or the phone maker may be stopping WakeNudge\'s background work.</string>
+    <string name="health_detail_watchdog_stale">The watchdog last ran %1$s, but it should run about every six hours. Android or the phone maker may be stopping Kalarm\'s background work.</string>
+    <string name="health_detail_watchdog_stale_never">The watchdog has never run although alarms were registered long ago. Android or the phone maker may be stopping Kalarm\'s background work.</string>
     <string name="health_detail_service_ok">The alarm sound service has started whenever it was needed.</string>
-    <string name="health_detail_service_failed">Android refused to start the alarm sound service: %1$s. WakeNudge then falls back to a plain notification. Check battery and background restrictions.</string>
+    <string name="health_detail_service_failed">Android refused to start the alarm sound service: %1$s. Kalarm then falls back to a plain notification. Check battery and background restrictions.</string>
 
     <!-- Only shown when the feature is in use -->
     <string name="health_detail_tts_ok">A text-to-speech engine is installed for voice announcements.</string>
@@ -119,18 +119,18 @@
     <string name="health_detail_vibrator_missing">Some alarms vibrate, but this device has no vibration motor, so that setting has no effect.</string>
 
     <!-- Phone-maker advice. Menu names differ between models and versions, hence the hedging. -->
-    <string name="health_oem_xiaomi">Xiaomi, Redmi and POCO phones close background apps aggressively. Open the app info for WakeNudge and turn on Autostart, set Battery saver to \"No restrictions\", and lock the app in the recent-apps screen so it is not swiped away. Menu names vary between MIUI and HyperOS versions.</string>
-    <string name="health_oem_huawei">Huawei and Honor phones manage app launches themselves. In Battery settings open App launch, switch WakeNudge to \"Manage manually\" and allow auto-launch, secondary launch and running in the background. Menu names vary between versions.</string>
-    <string name="health_oem_oneplus">OnePlus phones can put apps to sleep. In the app info for WakeNudge allow background activity and unrestricted battery use, turn off battery optimization for it, and lock it in the recent-apps screen. Menu names vary between OxygenOS versions.</string>
-    <string name="health_oem_oppo">OPPO and realme phones can stop apps in the background. In the app info for WakeNudge allow auto-launch and background activity, set battery use to unrestricted, and lock the app in the recent-apps screen. Menu names vary between ColorOS and realme UI versions.</string>
-    <string name="health_oem_vivo">vivo phones limit background apps. Allow WakeNudge to start automatically, and under background power consumption choose \"Allow high background power consumption\" (or the nearest equivalent). Menu names vary between Funtouch OS and OriginOS versions.</string>
-    <string name="health_oem_samsung">Samsung\'s battery settings can put apps to sleep. Under Battery, then Background usage limits, make sure WakeNudge is not listed under Sleeping apps or Deep sleeping apps, and add it to Never sleeping apps. Menu names vary between One UI versions.</string>
-    <string name="health_oem_asus">ASUS phones can block background apps. In Mobile Manager allow WakeNudge to start automatically, and lock it in the recent-apps screen. Menu names vary between ZenUI versions.</string>
-    <string name="health_oem_meizu">Meizu phones restrict background apps. In Phone Manager allow WakeNudge to run in the background and to start automatically. Menu names vary between Flyme versions.</string>
-    <string name="health_oem_hmd">HMD and Nokia phones follow standard Android battery management. Exempt WakeNudge from battery optimization and, if the phone has a battery-saver or adaptive-battery option, make sure it does not restrict WakeNudge.</string>
+    <string name="health_oem_xiaomi">Xiaomi, Redmi and POCO phones close background apps aggressively. Open the app info for Kalarm and turn on Autostart, set Battery saver to \"No restrictions\", and lock the app in the recent-apps screen so it is not swiped away. Menu names vary between MIUI and HyperOS versions.</string>
+    <string name="health_oem_huawei">Huawei and Honor phones manage app launches themselves. In Battery settings open App launch, switch Kalarm to \"Manage manually\" and allow auto-launch, secondary launch and running in the background. Menu names vary between versions.</string>
+    <string name="health_oem_oneplus">OnePlus phones can put apps to sleep. In the app info for Kalarm allow background activity and unrestricted battery use, turn off battery optimization for it, and lock it in the recent-apps screen. Menu names vary between OxygenOS versions.</string>
+    <string name="health_oem_oppo">OPPO and realme phones can stop apps in the background. In the app info for Kalarm allow auto-launch and background activity, set battery use to unrestricted, and lock the app in the recent-apps screen. Menu names vary between ColorOS and realme UI versions.</string>
+    <string name="health_oem_vivo">vivo phones limit background apps. Allow Kalarm to start automatically, and under background power consumption choose \"Allow high background power consumption\" (or the nearest equivalent). Menu names vary between Funtouch OS and OriginOS versions.</string>
+    <string name="health_oem_samsung">Samsung\'s battery settings can put apps to sleep. Under Battery, then Background usage limits, make sure Kalarm is not listed under Sleeping apps or Deep sleeping apps, and add it to Never sleeping apps. Menu names vary between One UI versions.</string>
+    <string name="health_oem_asus">ASUS phones can block background apps. In Mobile Manager allow Kalarm to start automatically, and lock it in the recent-apps screen. Menu names vary between ZenUI versions.</string>
+    <string name="health_oem_meizu">Meizu phones restrict background apps. In Phone Manager allow Kalarm to run in the background and to start automatically. Menu names vary between Flyme versions.</string>
+    <string name="health_oem_hmd">HMD and Nokia phones follow standard Android battery management. Exempt Kalarm from battery optimization and, if the phone has a battery-saver or adaptive-battery option, make sure it does not restrict Kalarm.</string>
 
     <!-- Support report -->
-    <string name="health_report_title">WakeNudge diagnostics report</string>
+    <string name="health_report_title">Kalarm diagnostics report</string>
     <string name="health_report_privacy">This report contains no alarm names or labels, only counts, settings that affect reliability and engine events.</string>
     <string name="health_report_generated">Generated: %1$s</string>
     <string name="health_report_section_app">App</string>
@@ -161,6 +161,6 @@
     <string name="health_report_log_empty">No events recorded.</string>
     <string name="health_title_overlay">Bring the alarm back</string>
     <string name="health_detail_overlay_ok">Allowed. If you leave the alarm screen while it rings, it comes back.</string>
-    <string name="health_detail_overlay_off">The alarm screen can\'t come back if you leave it while it rings: the alarm keeps ringing and only its notification reappears. Allow \"Display over other apps\" for WakeNudge. Nothing is drawn over other apps; Android just requires it before an alarm can bring its own screen back.</string>
+    <string name="health_detail_overlay_off">The alarm screen can\'t come back if you leave it while it rings: the alarm keeps ringing and only its notification reappears. Allow \"Display over other apps\" for Kalarm. Nothing is drawn over other apps; Android just requires it before an alarm can bring its own screen back.</string>
     <string name="health_fix_overlay">Allow display over other apps</string>
 </resources>

@@ -14,7 +14,7 @@
 
     <!-- The update popup and the About screen's "Updates" section. -->
     <string name="update_dialog_title">Update available</string>
-    <string name="update_dialog_body">WakeNudge %1$s is available. You have %2$s.</string>
+    <string name="update_dialog_body">Kalarm %1$s is available. You have %2$s.</string>
     <string name="update_notes_title">What\'s new</string>
     <string name="update_download">Download</string>
     <string name="update_later">Later</string>
@@ -22,7 +22,7 @@
 
     <string name="update_section">Updates</string>
     <string name="update_switch">Check for updates</string>
-    <string name="update_switch_body">At most once an hour, when you open WakeNudge. Turn this off and WakeNudge never goes online by itself.</string>
+    <string name="update_switch_body">At most once an hour, when you open Kalarm. Turn this off and Kalarm never goes online by itself.</string>
     <string name="update_check_now">Check now</string>
     <string name="update_idle">See if a newer version is out</string>
     <string name="update_checking">Checking…</string>
@@ -32,5 +32,5 @@
     <string name="update_last_checked">Last checked %1$s</string>
     <string name="update_never_checked">Not checked yet</string>
     <string name="update_disclosure_title">What this contacts</string>
-    <string name="update_disclosure">WakeNudge asks GitHub (api.github.com) for the latest release when you open the app, at most once an hour, and when you tap Check now. Nothing about you or your alarms is sent, though GitHub sees your IP address like any website.</string>
+    <string name="update_disclosure">Kalarm asks GitHub (api.github.com) for the latest release when you open the app, at most once an hour, and when you tap Check now. Nothing about you or your alarms is sent, though GitHub sees your IP address like any website.</string>
 </resources>

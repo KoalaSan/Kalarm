@@ -13,8 +13,8 @@
     <string name="protection_done">Done</string>
     <string name="protection_locked">After a rehearsal</string>
 
-    <string name="protection_overlay_title">1. Let WakeNudge come back to the front</string>
-    <string name="protection_overlay_body">Allow \"Display over other apps\" for WakeNudge. Then, if you leave an alarm while it rings, its screen comes back. Nothing is drawn over other apps.</string>
+    <string name="protection_overlay_title">1. Let Kalarm come back to the front</string>
+    <string name="protection_overlay_body">Allow \"Display over other apps\" for Kalarm. Then, if you leave an alarm while it rings, its screen comes back. Nothing is drawn over other apps.</string>
     <string name="protection_overlay_open">Open the setting</string>
     <string name="protection_overlay_blocked">If the switch was greyed out or a message said it is restricted: Android blocks this for apps not from a store. Tap OK on that message, then press Next.</string>
     <string name="protection_overlay_next">Next</string>
@@ -23,7 +23,7 @@
     <string name="protection_overlay_again_body">Now switch on \"Display over other apps\" again. It should work this time.</string>
 
     <string name="protection_battery_title">2. Battery: unrestricted</string>
-    <string name="protection_battery_body">So Android does not hold WakeNudge back overnight.</string>
+    <string name="protection_battery_body">So Android does not hold Kalarm back overnight.</string>
     <string name="protection_notifications_title">3. Notifications on</string>
     <string name="protection_notifications_body">The ring notification is what wakes the screen when the phone is locked.</string>
     <string name="protection_full_screen_title">4. Full-screen alarm</string>
@@ -39,7 +39,7 @@
     <string name="protection_rehearsal_failed">Android refused to set the rehearsal. Check Alarm Health.</string>
 
     <string name="protection_admin_title">6. Block force stop and uninstall</string>
-    <string name="protection_admin_body">Turns on device admin for WakeNudge. While it is on, Android won\'t let you force-stop or uninstall WakeNudge. It doesn\'t stop the phone being switched off. Turn it off here any time an alarm isn\'t ringing or snoozed, or in Settings, Security, Device admin apps at any time.</string>
+    <string name="protection_admin_body">Turns on device admin for Kalarm. While it is on, Android won\'t let you force-stop or uninstall Kalarm. It doesn\'t stop the phone being switched off. Turn it off here any time an alarm isn\'t ringing or snoozed, or in Settings, Security, Device admin apps at any time.</string>
     <string name="protection_admin_locked">Finish one rehearsal first (step 5), so you know you can end the alarm before you make it harder to remove.</string>
     <string name="protection_admin_restricted">If Android says this is restricted, use \"Allow restricted settings\" in App info as in step 1, then try again.</string>
     <string name="protection_admin_turn_on">Turn on</string>
@@ -50,13 +50,13 @@
     <string name="protection_admin_system_route">You can always turn it off in Settings, Security, Device admin apps (on some phones: Security and privacy, More security settings, Device admin apps).</string>
     <string name="protection_admin_turned_off">Device admin is off. Force stop and uninstall work again.</string>
     <string name="protection_admin_refused">Android didn\'t turn it off. Use Settings, Security, Device admin apps.</string>
-    <string name="protection_admin_explanation">WakeNudge asks for no device admin powers at all: it can\'t wipe, lock or watch your phone. Being active only means Android won\'t let you force-stop or uninstall it. Turn it off here at any time, or in WakeNudge\'s Protection screen when no alarm is ringing or snoozed.</string>
+    <string name="protection_admin_explanation">Kalarm asks for no device admin powers at all: it can\'t wipe, lock or watch your phone. Being active only means Android won\'t let you force-stop or uninstall it. Turn it off here at any time, or in Kalarm\'s Protection screen when no alarm is ringing or snoozed.</string>
     <string name="protection_admin_description">Stops a half-asleep force stop or uninstall of your alarm. No device powers are used.</string>
     <string name="protection_admin_disable_warning">Your alarms can then be force-stopped or uninstalled again.</string>
 
     <string name="protection_limits_title">What this doesn\'t stop</string>
     <string name="protection_limits_power">Power off isn\'t blocked. Holding the power button, the power menu or a voice assistant can switch the phone off or restart it. When the phone starts again, the alarm rings again at full volume with no snooze, as many times as the alarm allows.</string>
-    <string name="protection_limits_other">A phone that stays off can\'t ring. Safe mode, a factory reset, a computer with USB debugging and a flat battery also beat it. Do Not Disturb set to Total Silence can silence alarms. Extreme Battery Saver pauses apps you haven\'t chosen as essential, so add WakeNudge to that list. Emergency calls always work.</string>
+    <string name="protection_limits_other">A phone that stays off can\'t ring. Safe mode, a factory reset, a computer with USB debugging and a flat battery also beat it. Do Not Disturb set to Total Silence can silence alarms. Extreme Battery Saver pauses apps you haven\'t chosen as essential, so add Kalarm to that list. Emergency calls always work.</string>
     <string name="protection_open_from_editor">Protection setup</string>
 
     <!-- Way out removed, per alarm -->
@@ -84,5 +84,5 @@
 
     <!-- Health -->
     <string name="health_title_device_admin">Device admin</string>
-    <string name="health_detail_device_admin_on">On: Android won\'t let WakeNudge be force-stopped or uninstalled. Turn it off in Settings, Protection, or in Android\'s Settings, Security, Device admin apps.</string>
+    <string name="health_detail_device_admin_on">On: Android won\'t let Kalarm be force-stopped or uninstalled. Turn it off in Settings, Protection, or in Android\'s Settings, Security, Device admin apps.</string>
 </resources>

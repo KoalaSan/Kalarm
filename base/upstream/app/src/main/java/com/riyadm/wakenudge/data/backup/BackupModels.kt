@@ -14,7 +14,10 @@ import com.riyadm.wakenudge.domain.habits.HabitBackup
 import kotlinx.serialization.Serializable
 
 object BackupFormat {
-    const val APP_ID = "WakeNudge"
+    const val APP_ID = "Kalarm"
+
+    /** Backups written before the rename keep importing; they are re-written as Kalarm. */
+    const val LEGACY_APP_ID = "WakeNudge"
 
     /** Bumped only for changes an older reader could not understand; additive fields keep the same version. */
     const val VERSION = 1

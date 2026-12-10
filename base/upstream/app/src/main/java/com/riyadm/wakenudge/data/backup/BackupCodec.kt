@@ -32,7 +32,7 @@ sealed interface ParseOutcome {
 /**
  * JSON in and out of [BackupFile]. Reading is deliberately forgiving about *content* (one unreadable alarm does not
  * sink the file; unknown enum values fall back to defaults via [WakeJson]) and strict about *identity* (not JSON,
- * not WakeNudge, or from a newer format is refused outright).
+ * not Kalarm, or from a newer format is refused outright).
  */
 object BackupCodec {
 
@@ -57,7 +57,9 @@ object BackupCodec {
         if (root !is JsonObject) return ParseOutcome.Rejected(ImportFailure.WrongApp(found = null))
 
         val app = (root["app"] as? JsonPrimitive)?.takeIf { it.isString }?.content
-        if (app != BackupFormat.APP_ID) return ParseOutcome.Rejected(ImportFailure.WrongApp(app))
+        if (app != BackupFormat.APP_ID && app != BackupFormat.LEGACY_APP_ID) {
+            return ParseOutcome.Rejected(ImportFailure.WrongApp(app))
+        }
 
         val version = (root["formatVersion"] as? JsonPrimitive)?.intOrNull
             ?: return ParseOutcome.Rejected(ImportFailure.Malformed("formatVersion"))

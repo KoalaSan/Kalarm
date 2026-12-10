@@ -61,7 +61,7 @@
     <string name="tile_subtitle_next_day">%1$s %2$s</string>
     <string name="tile_description">Alarms are on. Tap to switch vacation mode on and pause them all.</string>
     <string name="tile_description_vacation">Vacation mode is on. Tap to resume your alarms.</string>
-    <string name="tile_preferences_label">WakeNudge alarms</string>
+    <string name="tile_preferences_label">Kalarm alarms</string>
     <string name="tile_pause_title">Pause all alarms?</string>
     <string name="tile_pause_text_next">Your %1$s alarm will not ring, and nor will any other until you resume them here or in the app.</string>
     <string name="tile_pause_text">No alarm will ring until you resume them here or in the app.</string>

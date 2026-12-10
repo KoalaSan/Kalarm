@@ -2,18 +2,18 @@
 <resources>
     <!-- Notification channel for problems the user must act on -->
     <string name="channel_problems">Alarm problems</string>
-    <string name="channel_problems_desc">Warns you when WakeNudge could not set up an alarm, so you do not oversleep because of it.</string>
+    <string name="channel_problems_desc">Warns you when Kalarm could not set up an alarm, so you do not oversleep because of it.</string>
 
     <string name="channel_ring_fallback">Alarm sound backup</string>
-    <string name="channel_ring_fallback_desc">Sounds the alarm by itself in the rare case WakeNudge could not start its alarm service.</string>
+    <string name="channel_ring_fallback_desc">Sounds the alarm by itself in the rare case Kalarm could not start its alarm service.</string>
 
     <!-- Alarms that could not be armed -->
     <string name="notif_scheduling_problem_title">An alarm may not ring</string>
     <string name="notif_alarms_late_title">Alarms may ring late</string>
-    <string name="notif_alarms_late_text">\"Alarms &amp; reminders\" is switched off for WakeNudge, so Android may deliver an alarm up to an hour late. Open Alarm health to allow it.</string>
+    <string name="notif_alarms_late_text">\"Alarms &amp; reminders\" is switched off for Kalarm, so Android may deliver an alarm up to an hour late. Open Alarm health to allow it.</string>
     <plurals name="notif_scheduling_problem_text">
-        <item quantity="one">Android refused to set up %d alarm. Open WakeNudge and check Alarm health.</item>
-        <item quantity="other">Android refused to set up %d alarms. Open WakeNudge and check Alarm health.</item>
+        <item quantity="one">Android refused to set up %d alarm. Open Kalarm and check Alarm health.</item>
+        <item quantity="other">Android refused to set up %d alarms. Open Kalarm and check Alarm health.</item>
     </plurals>
 
     <!-- Alarm Health: things the engine noticed while running -->
@@ -22,9 +22,9 @@
     <string name="health_title_audio_problem">Alarm sound</string>
     <string name="health_detail_audio_problem">On %1$s the alarm could not play the sound it was set to and used a fallback: %2$s. Pick a different sound for the alarm, or check that the file still exists.</string>
     <string name="health_title_ring_crash">Alarm stability</string>
-    <string name="health_detail_ring_crash">The alarm stopped unexpectedly while it was ringing on %1$s (the alarm screen or the sound service stopped working). WakeNudge started it again right away, but please send a support report from this screen.</string>
+    <string name="health_detail_ring_crash">The alarm stopped unexpectedly while it was ringing on %1$s (the alarm screen or the sound service stopped working). Kalarm started it again right away, but please send a support report from this screen.</string>
     <string name="health_title_battery_saver">Battery Saver</string>
-    <string name="health_detail_battery_saver">Battery Saver is on. Alarms still ring, but timers, heads-up notices and the bedtime reminder can arrive late. Extreme Battery Saver on a Pixel goes further and pauses every app you have not chosen as essential: add WakeNudge to that list, or its alarms may not ring.</string>
+    <string name="health_detail_battery_saver">Battery Saver is on. Alarms still ring, but timers, heads-up notices and the bedtime reminder can arrive late. Extreme Battery Saver on a Pixel goes further and pauses every app you have not chosen as essential: add Kalarm to that list, or its alarms may not ring.</string>
 
     <!-- The check before tonight's alarm -->
     <string name="notif_tonight_title">%1$s: your alarm might not work</string>

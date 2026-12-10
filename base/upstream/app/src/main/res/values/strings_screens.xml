@@ -92,7 +92,7 @@
     <string name="sleep_lead">Remind me</string>
 
     <!-- Settings -->
-    <string name="settings_title">Kalarm · Ajustes</string>
+    <string name="settings_title">Kalarm · Settings</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_system">System</string>
@@ -147,7 +147,7 @@
     <string name="settings_health_hint">Check that your alarms can wake you, and test one.</string>
     <string name="settings_backup">Backup and restore</string>
     <string name="settings_backup_hint">Save everything to a file on your device.</string>
-    <string name="settings_about">About WakeNudge</string>
+    <string name="settings_about">About Kalarm</string>
     <string name="defaults_title">New alarm defaults</string>
     <string name="defaults_hint">Every new alarm starts like this. Existing alarms are not changed, and each alarm can be changed in its own editor.</string>
 
@@ -189,7 +189,7 @@
     <string name="about_no_tracking">No ads, accounts or tracking</string>
     <string name="about_no_tracking_body">There is nothing to sign up for and nothing to pay. Your alarms and history stay on this phone, and the update check sends nothing about you.</string>
     <string name="about_permissions">Permissions only when needed</string>
-    <string name="about_permissions_body">Camera, activity recognition, NFC and calendar are requested only when you use a feature that needs them. WakeNudge also has internet access, used only for the optional update check.</string>
+    <string name="about_permissions_body">Camera, activity recognition, NFC and calendar are requested only when you use a feature that needs them. Kalarm also has internet access, used only for the optional update check.</string>
     <string name="about_license">License</string>
     <string name="about_license_name">Apache License 2.0</string>
     <string name="about_license_body">You are free to use, study, change and share this app. The source code is public.</string>
@@ -200,13 +200,13 @@
     <string name="onboarding_next">Next</string>
     <string name="onboarding_start">Get started</string>
     <string name="onboarding_welcome_title">Wake up on purpose</string>
-    <string name="onboarding_welcome_body">WakeNudge is an alarm clock that makes sure you actually get up, with a calm design that stays out of the way.</string>
+    <string name="onboarding_welcome_body">Kalarm is an alarm clock that makes sure you actually get up, with a calm design that stays out of the way.</string>
     <string name="onboarding_reliable_title">Rings when it must</string>
     <string name="onboarding_reliable_body">Lock screen, silent mode, battery saver or a restart in the night: the alarm is scheduled the way the system intends, and re-armed after a reboot.</string>
     <string name="onboarding_missions_title">Missions, not mashing</string>
     <string name="onboarding_missions_body">Pick how hard each alarm is: Easy, Normal, Hard or No mercy. From Normal up, you finish a mission to stop it: a sum, a code in another room, a quick game. Change it on any alarm, any time it isn\'t about to ring.</string>
     <string name="onboarding_privacy_title">Private by design</string>
-    <string name="onboarding_privacy_body">No ads, no accounts, no tracking. The only time WakeNudge goes online is an optional update check (at most once an hour), which you can switch off in About. Everything else stays on your phone.</string>
+    <string name="onboarding_privacy_body">No ads, no accounts, no tracking. The only time Kalarm goes online is an optional update check (at most once an hour), which you can switch off in About. Everything else stays on your phone.</string>
     <string name="onboarding_permissions_title">One last thing</string>
     <string name="onboarding_permissions_body">These make sure your alarm can wake you. You can change them later in Alarm health.</string>
     <string name="onboarding_perm_notifications">Notifications</string>
@@ -214,7 +214,7 @@
     <string name="onboarding_perm_fullscreen">Full-screen alarm</string>
     <string name="onboarding_perm_fullscreen_body">Lets the alarm light up the screen over the lock screen.</string>
     <string name="onboarding_perm_battery">Battery</string>
-    <string name="onboarding_perm_battery_body">Optional: if your phone is aggressive about battery saving, allow WakeNudge to run unrestricted.</string>
+    <string name="onboarding_perm_battery_body">Optional: if your phone is aggressive about battery saving, allow Kalarm to run unrestricted.</string>
     <string name="onboarding_allow">Allow</string>
     <string name="onboarding_granted">Granted</string>
     <string name="onboarding_open_settings">Open settings</string>
@@ -266,7 +266,7 @@
     <string name="backup_export_failed_file">Could not save the backup there. Pick another place, or free up some space, and try again.</string>
     <string name="backup_export_failed_other">Could not save the backup. Please try again.</string>
     <string name="backup_restore_title">Restore from a backup</string>
-    <string name="backup_restore_body">Replaces your current alarms and settings with the contents of a WakeNudge backup file.</string>
+    <string name="backup_restore_body">Replaces your current alarms and settings with the contents of a Kalarm backup file.</string>
     <string name="backup_restore_button">Restore</string>
     <string name="backup_confirm_title">Replace everything with this backup?</string>
     <string name="backup_confirm_body">Your current alarms, profiles and settings will be replaced. This cannot be undone, so save a backup first if you are unsure.</string>

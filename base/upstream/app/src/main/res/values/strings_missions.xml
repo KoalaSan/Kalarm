@@ -66,8 +66,8 @@
     <string name="mission_open_app_settings">Open app settings</string>
     <string name="mission_permission_denied_forever">%1$s\n\nThe permission is switched off, so Android will not ask again. You can turn it on in the app settings.</string>
     <string name="mission_camera_permission_title">Camera access needed</string>
-    <string name="mission_camera_permission_scan">WakeNudge uses the camera only to read the code on this screen. Nothing is recorded or sent anywhere.</string>
-    <string name="mission_camera_permission_photo">WakeNudge uses the camera to compare what it sees with your reference photo, right on this phone. Nothing is recorded, saved or sent anywhere.</string>
+    <string name="mission_camera_permission_scan">Kalarm uses the camera only to read the code on this screen. Nothing is recorded or sent anywhere.</string>
+    <string name="mission_camera_permission_photo">Kalarm uses the camera to compare what it sees with your reference photo, right on this phone. Nothing is recorded, saved or sent anywhere.</string>
     <string name="mission_camera_failed_title">Camera unavailable</string>
     <string name="mission_camera_failed_body">The camera could not be started. Close other apps that use it and try again.</string>
     <string name="mission_torch_on">Turn flashlight on</string>
